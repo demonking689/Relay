@@ -1,0 +1,8 @@
+# Relay 0.1.1 | Windows x64
+Extract to a permanent folder. Run Install.cmd as a normal user. If Windows marks the downloaded script as remote, review register.ps1 before using its Properties > Unblock option. No admin permission needed.
+Visit chrome://extensions or edge://extensions. Enable Developer mode, Load unpacked, select extension. Verify the extension ID matches id.txt. Pin Relay.
+Open a regular existing chat on https://chatgpt.com/c/ with no drafts, attachments or tools selected. Open Relay and click Start. Stay on that page. Reopen Relay to see progress or stop. Refresh to terminate. Stop cannot undo sent messages or cancel a running check. Check for a leftover draft.
+Start posts a fixed request and auto-sends up to five diagnostic results into that chat. These details are visible to the chatbot provider and anyone with access to that conversation. Use only where permitted. No API key. No clipboard or arbitrary shell input. Uptime uses Windows GetTickCount64. Each other diagnostic uses a new local Windows PowerShell process. Uptime is approximate. A five-minute deadline limits new actions. One session per tab. Streaming replies, site updates or translations can interrupt the loop. Only exact plain text requests like RELAY: cpu work.
+Remove the extension, run Uninstall.cmd then remove the extracted folder. Registration stores the absolute host path under the current user's Chrome and Edge NativeMessagingHosts keys. Re-run Install.cmd after moving.
+Build from this directory with rustc -O -C strip=symbols src/main.rs -o relay.exe
+Run node test.cjs for native protocol checks and node simulate.cjs for simulated chat checks. The included unsigned executable was compiled for Windows x64. The helper expects Windows installed on C:.
