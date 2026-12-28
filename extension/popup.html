@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8">
+<style>
+body{width:300px;margin:0;background:#111923;color:#eff6ff;font:14px/1.5 Segoe UI;padding:20px}
+h1{margin:0;font-size:25px}small{color:#7fe3ca;letter-spacing:2px}p{color:#bdccdb}
+button{background:#76edcc;color:#10212a;font-weight:bold;border:0;border-radius:9px;padding:12px;width:100%;cursor:pointer}
+button:disabled{opacity:.45}#status{overflow-wrap:anywhere}button.stop{background:#ffae95}
+</style>
+<small>WINDOWS / 01</small><h1>Relay</h1>
+<p>Start sends a diagnostic request to this ChatGPT conversation. Relay automatically shares Windows version, CPU, RAM, C: free space and uptime as requested.</p>
+<p>Five checks maximum &middot; Five minutes<br>Use an existing chat with an empty draft and no attachments.</p>
+<button disabled id="toggle">Connecting...</button><p id="status" role="status"></p>
+<script src="popup.js"></script>
