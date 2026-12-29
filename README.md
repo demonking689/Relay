@@ -1,55 +1,45 @@
-<div align="center">
+# Relay · Windows diagnostics for Gemini and ChatGPT
 
-# Relay
+**Ask for five Windows checks from your browser.** A Chromium extension talks to a small Rust helper on your PC. No separate AI API key is needed.
 
-**Give ChatGPT five Windows diagnostics without copying terminal output.**
+[Download Relay 0.3.0 for Windows x64](https://github.com/demonking689/Relay/raw/refs/heads/main/Relay-0.3.0.zip) · [Report a problem](https://github.com/demonking689/Relay/issues/new) · [Rust source](src/main.rs)
 
-![Version](https://img.shields.io/badge/version-0.1.1-087f75?style=flat-square) ![Browsers](https://img.shields.io/badge/Chrome-Edge-1265b4?style=flat-square) ![Platform](https://img.shields.io/badge/Windows-x64-374151?style=flat-square)
+## Start here
 
-[**Download Relay for Windows ↓**](https://github.com/demonking689/Relay/raw/refs/heads/main/Relay-0.1.1.zip) · [Install](#install) · [Rust source](src/main.rs) · [Report a bug](https://github.com/demonking689/Relay/issues/new)
+1. Extract the ZIP into a permanent folder. Review the unsigned executable and registration script. Run **Install-Brave.cmd** for Brave only or **Install.cmd** for Brave, Chrome and Edge. Use your normal Windows account. Windows must be installed on C:.
+2. Open **brave://extensions**, **chrome://extensions** or **edge://extensions**. Enable Developer mode, choose **Load unpacked**, select the extension folder and check the ID against id.txt. Pin Relay. When upgrading, reload the extension and refresh your chat.
+3. Open Relay and click **Check Windows connection**. It checks the native helper and requests the Windows version from PowerShell. The result stays in the popup.
+4. Open an empty English-language [Gemini chat](https://gemini.google.com/app) or an existing ChatGPT conversation. Clear drafts and attachments. Start with fictional data.
 
-</div>
-
-## What happens when you press Start?
-
-Relay posts a diagnostic request in the current ChatGPT conversation. When ChatGPT asks for an allowed check, the extension passes its name to a local Rust helper. Relay sends the result back to the same chat. No separate API key is needed.
-
-| Example request | Example reply |
+| Mode | What happens |
 | --- | --- |
-| `RELAY: ram` | `Diagnostic result for ram: 7.7 GiB usable` |
-| `RELAY: disk` | `Diagnostic result for disk: 42.0 GiB free on C` |
+| Local connection test | Checks the Windows helper without posting a message |
+| Sample (default) | Sends a prompt and fictional results. Works even if the helper is missing. Ctrl+Shift+Y starts this test if available. |
+| Live | Uncheck the sample box and select Start to share actual diagnostic results with your chatbot |
 
-**The five checks** cover Windows version, CPU model, usable RAM, free space on C: and uptime. The helper rejects arbitrary commands. Each tab stops after five checks, five minutes, a repeated request or an unsupported reply.
+## What gets shared?
 
-> **Before starting** · Results are shared with ChatGPT and anyone who can access the conversation. Use a dedicated chat without attachments. Stop prevents future actions but cannot retract messages or cancel an active check.
+The five allowed requests are **os**, **cpu**, **ram**, **disk** and **uptime**. Live results contain the Windows version, CPU model, usable RAM, free space on C: and uptime. The chatbot provider and anyone with access to the conversation can see the results. Use only where permitted. Arbitrary shell commands are rejected.
 
-## Install
-
-1. Extract the Windows ZIP into a permanent folder. Review the unsigned helper and registration script. Run **Install.cmd** as a normal user.
-2. Open `chrome://extensions` or `edge://extensions`. Enable **Developer mode**, choose **Load unpacked** and select the **extension** folder. Compare the ID with [id.txt](id.txt).
-3. Pin Relay. Open an existing conversation at **chatgpt.com/c/** with an empty draft. Select **Start & share diagnostics** and stay on the page.
-4. Reopen Relay to check progress or press **Stop Relay**. Refreshing also stops the session. Check for leftover draft text.
+Relay expects a single plain line like **RELAY: cpu**. It stops after five checks, five minutes, a repeated request or an unsupported response. A website change can interrupt automation. Reopen the popup to stop. Check for leftover drafts. Stop cannot retract messages or cancel an active check.
 
 ## Troubleshooting
 
-| Symptom | What to check |
-| --- | --- |
-| Helper unavailable | Run Install.cmd again after moving the folder. Registration uses an absolute path under your Windows user account. |
-| No reply sent | Check for a draft, attachment or ongoing response. The page layout may have changed. |
-| Windows flags the script | Review register.ps1 before deciding whether to unblock it. The build assumes Windows is on C:. |
+- **Helper missing** — run the installer again after moving the folder. Registration uses an absolute path under your Windows account.
+- **Access denied** — check the extension ID and Windows permissions. Sample success alone does not confirm the native connection.
+- **PowerShell check failed** — check that Windows PowerShell is available. A successful ping only confirms the helper answered.
+- **Remove Relay** — remove the extension and run Uninstall.cmd to remove Relay registration for all three browsers before deleting files.
 
-To remove Relay, remove the browser extension, run **Uninstall.cmd**, then delete the extracted folder.
+## Build and verify
 
-## Build and test
-
-From the project root on Windows x64, with Rust and Node.js installed, run
+From the project root on Windows x64 with Rust and Node.js installed, run
 
 ~~~powershell
 rustc -O -C strip=symbols src/main.rs -o relay.exe
 node test.cjs
 node simulate.cjs
+node worker-test.cjs
+node probe-test.cjs
 ~~~
 
-The tests cover the native protocol and simulated conversations. Live ChatGPT compatibility remains unverified. If something breaks, [report the browser version and steps](https://github.com/demonking689/Relay/issues/new) without posting private chat content.
-
-If Relay saved you some typing, star the project or explore [Stats Studio](https://github.com/demonking689/Stats-Studio-v0.1.0-) for desktop statistics.
+The Gemini sample loop was tested in Brave during development. Full browser-to-helper operation and live ChatGPT compatibility are still unverified. Share reproducible steps without private chat logs when reporting issues.
