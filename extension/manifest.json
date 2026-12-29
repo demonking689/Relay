@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Relay - PC diagnostics",
-  "version": "0.1.1",
+  "version": "0.3.0",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkvYeU4m2JuxojpCvOYSnfFsC+rI0SftEkDJEgHy5051BBqtMej+zYDGiaGuawGVQFAJ3b4bT9s3u+emWKL8TxQwJjdAI6JPJ4lJGwBeAZaOwshLse3AFB+knb8ZKemle3r/gXtA+Gzs1nYkbUj8yvu5L+gAZ9RuCzePId8LLLxfwdIIQuHvDOBeHJIxSPfmbDw1wgZ1Hgza67EzueTKJMVskFEvgTB/jLqdG85neefkdsJoZN06fO/Stqj3Nd0Wpm+yde91NRQp8L7+3ecDD9MYrVPE0hTyZJQbN5nfbDAogs5mLIxYZPmtli3Bo+WLVf/TI2F1eK3t7PUjs4+o50QIDAQAB",
   "permissions": [
     "activeTab",
@@ -13,5 +13,13 @@
   },
   "background": {
     "service_worker": "worker.js"
+  },
+  "commands": {
+    "sample-test": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y"
+      },
+      "description": "Run fictional diagnostics in the active Gemini or ChatGPT chat"
+    }
   }
 }
